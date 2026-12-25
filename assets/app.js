@@ -137,16 +137,16 @@
       for (var g = 0; g < groups.length; g++) {
         var vars = groups[g].vars, hit = 0, w = 1;
         for (var v = 0; v < vars.length; v++) {
-          var w = vars[v];
-          if (w.length < 2) continue;
-          if (t._nameNorm === w) { hit = Math.max(hit, 18); }
-          else if (t._nameTokens.indexOf(w) !== -1) { hit = Math.max(hit, 14); }
-          else if (w.length >= 3 && t._nameNorm.indexOf(w) === 0) { hit = Math.max(hit, 10); }
-          else if (t._kwSet.has(w)) { hit = Math.max(hit, 7); }
-          else if (t._descSet.has(w)) { hit = Math.max(hit, 5); }
-          else if (w.length >= 4 && t._nameTokens.some(function (nt) { return nt.indexOf(w) === 0; })) { hit = Math.max(hit, 8); }
-          else if (w.length >= 4 && t._kwTokens.some(function (kt) { return kt.indexOf(w) === 0; })) { hit = Math.max(hit, 4); }
-          else if (w.length >= 4 && t._descArr.some(function (dt) { return dt.indexOf(w) === 0; })) { hit = Math.max(hit, 3); }
+          var val = vars[v];
+          if (val.length < 2) continue;
+          if (t._nameNorm === val) { hit = Math.max(hit, 18); }
+          else if (t._nameTokens.indexOf(val) !== -1) { hit = Math.max(hit, 14); }
+          else if (val.length >= 3 && t._nameNorm.indexOf(val) === 0) { hit = Math.max(hit, 10); }
+          else if (t._kwSet.has(val)) { hit = Math.max(hit, 7); }
+          else if (t._descSet.has(val)) { hit = Math.max(hit, 5); }
+          else if (val.length >= 4 && t._nameTokens.some(function (nt) { return nt.indexOf(val) === 0; })) { hit = Math.max(hit, 8); }
+          else if (val.length >= 4 && t._kwTokens.some(function (kt) { return kt.indexOf(val) === 0; })) { hit = Math.max(hit, 4); }
+          else if (val.length >= 4 && t._descArr.some(function (dt) { return dt.indexOf(val) === 0; })) { hit = Math.max(hit, 3); }
         }
         for (var ww = 0; ww < vars.length; ww++) { if (vars[ww].length >= 2) { var cand = idf(vars[ww]); if (cand > w) w = cand; } }
         if (hit) { matched++; score += hit * w / 3; }
