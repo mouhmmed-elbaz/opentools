@@ -2,7 +2,7 @@
 // Used to (a) enrich each tool's Arabic keywords at build time, and (b) expand
 // an Arabic query into English terms (and the reverse) in the browser.
 export const GROUPS = [
-  ["convert", "converter", "conversion", "تحويل", "حول", "يحول", "تحويل صيغة", "صيغة"],
+  ["convert", "converter", "conversion", "ffmpeg", "handbrake", "تحويل", "يحول", "تحويل صيغة", "صيغة"],
   ["merge", "combine", "join", "دمج", "يدمج", "ضم", "تجميع"],
   ["split", "cut", "trim", "تقسيم", "فصل", "قص", "تقطيع"],
   ["compress", "compression", "zip", "ضغط", "يضغط", "مضغوط", "أرشيف"],
@@ -28,7 +28,7 @@ export const GROUPS = [
   ["calendar", "schedule", "تقويم", "مواعيد", "جدول", "التقويم"],
   ["email", "mail", "ايميل", "إيميل", "بريد", "بريد الكتروني"],
   ["chat", "chatbot", "messaging", "محادثة", "شات", "دردشة", "رسائل"],
-  ["transcribe", "transcription", "subtitle", "subtitles", "تفريغ", "أفرغ", "افرغ", "يفرغ", "نسخ صوتي", "ترجمة مكتوبة", "سبتايتل"],
+  ["transcribe", "transcription", "subtitle", "subtitles", "تفريغ", "أفرغ", "افرغ", "يفرغ", "نسخ صوتي", "ترجمة مكتوبة", "سبتايتل", "whisper", "whisperx"],
   ["translate", "translation", "ترجمة", "يترجم", "مترجم"],
   ["summarize", "summary", "تلخيص", "ملخص", "يلخص", "خلاصة"],
   ["speech", "voice", "tts", "نطق", "كلام", "صوت بشري", "تحويل نص لكلام"],
