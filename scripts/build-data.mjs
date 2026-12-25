@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GROUPS } from './lexicon.mjs';
 import { CURATED } from './curated-ar.mjs';
+import { SEED } from './seed.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = resolve(ROOT, '.cache');
@@ -97,6 +98,23 @@ async function searchOnce(query) {
   return { items: [] };
 }
 
+async function getRepo(full) {
+  const cacheFile = resolve(CACHE, 'repo-' + full.replace(/[^a-zA-Z0-9._-]/g, '_') + '.json');
+  if (existsSync(cacheFile)) { const c = JSON.parse(readFileSync(cacheFile, 'utf8')); return c && c.full_name ? c : null; }
+  const res = await fetch(`https://api.github.com/repos/${full}`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'opentools-data-builder',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+    },
+  });
+  if (!res.ok) { writeFileSync(cacheFile, 'null'); return null; }
+  const json = await res.json();
+  writeFileSync(cacheFile, JSON.stringify(json));
+  return json;
+}
+
 const BAD_DESC = /^(a |an )?(curated |awesome |list of )|curated list|awesome list|list of awesome|a list of resources|collection of links/i;
 
 function keep(repo) {
@@ -135,6 +153,23 @@ async function main() {
     byCat.push({ cat, count: top.length });
     console.log(`[cat] ${cat.id}: ${top.length}`);
   }
+
+  // ---------- curated seed ----------
+  let seedOk = 0;
+  const seedFail = [];
+  for (const [catId, list] of Object.entries(SEED)) {
+    if (!CATS.some((c) => c.id === catId)) continue;
+    for (const raw of list) {
+      if (!/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(raw)) continue;
+      const json = await getRepo(raw);
+      if (!json || !json.full_name || !json.description) { seedFail.push(raw); continue; }
+      const rec = seen.get(json.full_name);
+      if (rec) { if (!rec.cats.includes(catId)) rec.cats.push(catId); continue; }
+      seen.set(json.full_name, { repo: json, cats: [catId] });
+      seedOk++;
+    }
+  }
+  console.log(`[seed] +${seedOk} tools, ${seedFail.length} skipped${seedFail.length ? ': ' + seedFail.slice(0, 40).join(', ') : ''}`);
 
   // ---------- build outputs ----------
   const tools = [];
