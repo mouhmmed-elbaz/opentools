@@ -3,7 +3,7 @@
   'use strict';
 
   var PAGE = 20;
-  var state = { q: '', cat: 'all', sort: 'stars', all: [], hits: [], shown: 0, details: null, detailsReady: false };
+  var state = { q: '', cat: 'all', sort: 'stars', all: [], hits: [], shown: 0, details: null, detailsReady: false, df: new Map(), total: 1 };
   var el = {
     form: document.getElementById('search-form'),
     input: document.getElementById('q'),
@@ -45,6 +45,21 @@
   }
   var lexTerms = [];
   function lexReady() { lexTerms = Array.from(lexIndex.keys()).filter(function (t) { return t.length >= 3; }); }
+
+  function idf(v) {
+    var d = state.df.get(v) || 0;
+    return 1 + Math.log(1 + state.total / (1 + d));
+  }
+
+  function buildDf() {
+    var df = new Map();
+    state.all.forEach(function (t) {
+      var seen = new Set(t._kwTokens.concat(t._nameTokens));
+      seen.forEach(function (tok) { df.set(tok, (df.get(tok) || 0) + 1); });
+    });
+    state.df = df;
+    state.total = Math.max(1, state.all.length);
+  }
 
   function variants(token) {
     var out = new Set([token]);
@@ -118,7 +133,7 @@
       var t = base[i];
       var score = 0, matched = 0;
       for (var g = 0; g < groups.length; g++) {
-        var vars = groups[g].vars, hit = 0;
+        var vars = groups[g].vars, hit = 0, w = 1;
         for (var v = 0; v < vars.length; v++) {
           var w = vars[v];
           if (w.length < 2) continue;
@@ -130,7 +145,8 @@
           else if (w.length >= 4 && t._nameTokens.some(function (nt) { return nt.indexOf(w) === 0; })) { hit = Math.max(hit, 8); }
           else if (w.length >= 4 && t._kwTokens.some(function (kt) { return kt.indexOf(w) === 0; })) { hit = Math.max(hit, 4); }
         }
-        if (hit) { matched++; score += hit; }
+        for (var ww = 0; ww < vars.length; ww++) { if (vars[ww].length >= 2) { var cand = idf(vars[ww]); if (cand > w) w = cand; } }
+        if (hit) { matched++; score += hit * w / 3; }
       }
       if (matched < need) continue;
       if (q.length > 5 && (t._nameNorm.indexOf(q) !== -1 || (t._descNorm && t._descNorm.indexOf(q) !== -1))) score += 22;
@@ -310,6 +326,7 @@
     fetch('data/search.json').then(function (r) { return r.json(); }).then(function (data) {
       state.cats = data.cats;
       state.all = data.t.map(prepare);
+      buildDf();
       buildLex(data.lex);
       lexReady();
       if (el.gen) el.gen.textContent = fmtDate(data.gen);
