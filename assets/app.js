@@ -326,7 +326,7 @@
   }
 
   function init() {
-    fetch('data/search.json?v=2').then(function (r) { return r.json(); }).then(function (data) {
+    fetch('data/search.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
       state.cats = data.cats;
       state.all = data.t.map(prepare);
       buildDf();
@@ -348,7 +348,7 @@
       run();
       if (c !== 'all') setCat(c);
       // details (descriptions) load after the first paint
-      fetch('data/details.json?v=2').then(function (r) { return r.json(); }).then(function (dd) {
+      fetch('data/details.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (dd) {
         state.details = dd.d;
         state.detailsReady = true;
         state.all.forEach(function (t) {
