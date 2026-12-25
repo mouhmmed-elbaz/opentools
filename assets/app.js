@@ -76,7 +76,7 @@
         }
       }
     }
-    return Array.from(out);
+    return Array.from(out).filter(function (v) { return v.indexOf(' ') === -1; });
   }
 
   function fmtStars(n) {
@@ -112,6 +112,8 @@
     tool._kwTokens = tool.k ? tool.k.split(' ') : [];
     tool._kwSet = new Set(tool._kwTokens);
     tool._descNorm = '';
+    tool._descSet = new Set();
+    tool._descArr = [];
     return tool;
   }
 
@@ -139,11 +141,12 @@
           if (w.length < 2) continue;
           if (t._nameNorm === w) { hit = Math.max(hit, 18); }
           else if (t._nameTokens.indexOf(w) !== -1) { hit = Math.max(hit, 14); }
-          else if (t._nameNorm.indexOf(w) !== -1) { hit = Math.max(hit, 10); }
+          else if (w.length >= 3 && t._nameNorm.indexOf(w) === 0) { hit = Math.max(hit, 10); }
           else if (t._kwSet.has(w)) { hit = Math.max(hit, 7); }
-          else if (t._descNorm && t._descNorm.indexOf(w) !== -1) { hit = Math.max(hit, 5); }
+          else if (t._descSet.has(w)) { hit = Math.max(hit, 5); }
           else if (w.length >= 4 && t._nameTokens.some(function (nt) { return nt.indexOf(w) === 0; })) { hit = Math.max(hit, 8); }
           else if (w.length >= 4 && t._kwTokens.some(function (kt) { return kt.indexOf(w) === 0; })) { hit = Math.max(hit, 4); }
+          else if (w.length >= 4 && t._descArr.some(function (dt) { return dt.indexOf(w) === 0; })) { hit = Math.max(hit, 3); }
         }
         for (var ww = 0; ww < vars.length; ww++) { if (vars[ww].length >= 2) { var cand = idf(vars[ww]); if (cand > w) w = cand; } }
         if (hit) { matched++; score += hit * w / 3; }
@@ -352,6 +355,8 @@
           var d = dd.d[t.f];
           if (d) {
             t._descNorm = normalize((d.ar || '') + ' ' + (d.d || ''));
+            t._descArr = t._descNorm.split(' ').filter(Boolean);
+            t._descSet = new Set(t._descArr);
           }
         });
         run();
