@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات مفتوحة — لاقي الأداة المجانية اللي تعمل اللي في دماغك</title>
+<meta name="description" content="ابحث بالعربي في مئات الأدوات مفتوحة المصدر والمجانية: فيديو وصوت، ذكاء اصطناعي، مستندات، تصميم، محاسبة، أمان وأكثر. بحث فوري جوه المتصفح بدون تسجيل ولا تتبع.">
+<meta name="theme-color" content="#0d6e5f">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/opentools/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="أدوات مفتوحة — بحث عربي في الأدوات مفتوحة المصدر">
+<meta property="og:description" content="اكتب اللي عايز تعمله بالعربي، ولاقي الأداة المفتوحة اللي تعمله. بحث فوري في المتصفح، بدون تسجيل ولا تتبع.">
+<meta property="og:url" content="https://mouhmmed-elbaz.github.io/opentools/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d6e5f'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial'%3E%D8%A3%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="data/search.json" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"أدوات مفتوحة","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"بحث عربي في مئات الأدوات مفتوحة المصدر والمجانية، يعمل بالكامل داخل المتصفح بدون تسجيل ولا تتبع."}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand-row">
+      <a class="brand" href="./"><span class="dot" aria-hidden="true">أ</span> أدوات مفتوحة <small>بحث عربي في المصادر المفتوحة</small></a>
+      <nav class="nav" aria-label="روابط الموقع">
+        <a href="about.html">عن الموقع</a>
+        <a href="https://github.com/mouhmmed-elbaz/opentools" target="_blank" rel="noopener">المصدر ↗</a>
+      </nav>
+    </div>
+    <form class="search-box" id="search-form" role="search" action="./" method="get">
+      <label for="q" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ابحث عن أداة</label>
+      <span class="icon" aria-hidden="true">🔍</span>
+      <input id="q" name="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="اكتب اللي عايز تعمله… مثال: أحوّل فيديو لـ mp4 وأصغّر حجمه" aria-describedby="hint">
+      <button class="clear" id="clear" type="button" aria-label="امسح البحث">×</button>
+    </form>
+    <div class="chips" id="chips" role="group" aria-label="فلتر الأقسام">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">الكل</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <p class="count" id="count" aria-live="polite">بنجهّز القائمة…</p>
+    <div class="sort" role="group" aria-label="ترتيب النتايج">
+      <button type="button" id="sort-stars" aria-pressed="true">الأكثر نجومًا</button>
+      <button type="button" id="sort-recent" aria-pressed="false">الأحدث تحديثًا</button>
+    </div>
+  </div>
+  <p id="hint" style="margin:0 0 10px;font-size:13px;color:var(--ink-faint)">
+    المطابقة بالكلمات المفتاحية جوه المتصفح بتاعك، مش ذكاء اصطناعي. اللي بتكتبه ما بيتبعتش لأي سيرفر ولا بيتحفظ.
+  </p>
+
+  <div class="list" id="list" aria-live="polite">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+  <div id="sentinel" style="height:1px"></div>
+
+  <noscript>
+    <div class="empty" style="margin-bottom:24px">
+      <strong>الموقع محتاج JavaScript</strong>
+      البحث بيشتغل جوه المتصفح، فمحتاج تشغّل الجافاسكريبت. تقدر تشوف القائمة الكاملة مباشرة على
+      <a href="https://github.com/mouhmmed-elbaz/opentools" target="_blank" rel="noopener">صفحة المشروع على GitHub</a>.
+    </div>
+  </noscript>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <span>البيانات من GitHub API، بتتحدّث تلقائيًا كل يوم. آخر تحديث: <span id="gen">—</span></span>
+    <span>·</span>
+    <a href="about.html">عن الموقع وطريقة البحث</a>
+    <span>·</span>
+    <a href="https://github.com/mouhmmed-elbaz/opentools" target="_blank" rel="noopener">الكود على GitHub</a>
+    <span>·</span>
+    <span>مفيش تسجيل دخول، مفيش تتبع، مفيش كوكيز إعلانات.</span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-label="تفاصيل الأداة"></dialog>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
